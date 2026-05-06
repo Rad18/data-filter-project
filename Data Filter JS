@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Data Filter JS</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .filters {
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin-right: 5px;
+      border: none;
+      background: #eee;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button.active {
+      background: #333;
+      color: white;
+    }
+
+    #search {
+      padding: 8px;
+      width: 220px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+    }
+
+    .cards {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      padding: 20px;
+      border: 1px solid #ccc;
+      width: 150px;
+      transition: 0.3s;
+      background: #fafafa;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Фильтр по data-атрибутам</h1>
+
+  <!-- 🔘 Фильтры -->
+  <div class="filters">
+    <button data-filter="all" class="active">Все</button>
+    <button data-filter="books">Книги</button>
+    <button data-filter="movies">Фильмы</button>
+    <button data-filter="games">Игры</button>
+  </div>
+
+  <!-- 🔍 Поиск -->
+  <input type="text" id="search" placeholder="Поиск...">
+
+  <!-- 📦 Карточки -->
+  <div class="cards">
+    <div class="card" data-category="books" data-title="гарри поттер">📚 Гарри Поттер</div>
+    <div class="card" data-category="movies" data-title="интерстеллар">🎬 Интерстеллар</div>
+    <div class="card" data-category="games" data-title="ведьмак">🎮 Ведьмак</div>
+    <div class="card" data-category="books" data-title="властелин колец">📚 Властелин колец</div>
+    <div class="card" data-category="movies" data-title="матрица">🎬 Матрица</div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('[data-filter]');
+    const cards = document.querySelectorAll('.card');
+    const searchInput = document.getElementById('search');
+
+    let currentFilter = 'all';
+
+    // 🎯 Кнопки фильтра
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        currentFilter = button.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    // 🔍 Поиск
+    searchInput.addEventListener('input', applyFilters);
+
+    // 🔥 Основная логика
+    function applyFilters() {
+      const searchValue = searchInput.value.toLowerCase();
+
+      cards.forEach(card => {
+        const category = card.dataset.category;
+        const title = card.dataset.title;
+
+        const matchCategory =
+          currentFilter === 'all' || currentFilter === category;
+
+        const matchSearch =
+          title.includes(searchValue);
+
+        if (matchCategory && matchSearch) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
